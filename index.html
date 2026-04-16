@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contagem Regressiva</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0a0a0a;
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    #container {
+      text-align: center;
+      width: 90%;
+    }
+
+    #topo {
+      font-size: 1.2rem;
+      opacity: 0.7;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    #contador {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+
+    .bloco {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .numero {
+      font-size: 3.5rem;
+    }
+
+    .label {
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    #baixo {
+      font-size: 1.1rem;
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+
+    #data {
+      font-size: 0.9rem;
+      opacity: 0.6;
+      margin-top: 5px;
+    }
+
+    #emoji {
+      margin-top: 8px;
+      font-size: 1.3rem;
+    }
+
+    /* 📱 MODO CELULAR */
+    @media (max-width: 600px) {
+
+      #topo {
+        font-size: 1.5rem;
+      }
+
+      .numero {
+        font-size: 3.2rem;
+      }
+
+      .label {
+        font-size: 0.8rem;
+      }
+
+      #contador {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px 10px;
+      }
+
+      /* ordem: dias, horas em cima / minutos, segundos em baixo */
+      .bloco:nth-child(1) { grid-column: 1; grid-row: 1; }
+      .bloco:nth-child(2) { grid-column: 2; grid-row: 1; }
+      .bloco:nth-child(3) { grid-column: 1; grid-row: 2; }
+      .bloco:nth-child(4) { grid-column: 2; grid-row: 2; }
+
+      #baixo {
+        font-size: 1.2rem;
+      }
+
+      #data {
+        font-size: 1rem;
+      }
+
+      #emoji {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="container">
+    <div id="topo">Faltam:</div>
+    
+    <div id="contador">
+      <div class="bloco"><span class="numero" id="dias">00</span><span class="label">dias</span></div>
+      <div class="bloco"><span class="numero" id="horas">00</span><span class="label">horas</span></div>
+      <div class="bloco"><span class="numero" id="minutos">00</span><span class="label">minutos</span></div>
+      <div class="bloco"><span class="numero" id="segundos">00</span><span class="label">segundos</span></div>
+    </div>
+    
+    <div id="baixo">Para O XIII EAC De Fátima!</div>
+    <div id="data">(29 De Agosto De 2026, Às 07:00)</div>
+    <div id="emoji">❤️💛💚💙🤎</div>
+  </div>
+
+  <script>
+    const dataFinal = new Date("2026-08-29T07:00:00-03:00").getTime();
+
+    function atualizarContador() {
+      const agora = new Date().getTime();
+      const diferenca = dataFinal - agora;
+
+      if (diferenca <= 0) return;
+
+      const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
+      const segundos = Math.floor((diferenca / 1000) % 60);
+
+      document.getElementById("dias").innerText = String(dias).padStart(2, '0');
+      document.getElementById("horas").innerText = String(horas).padStart(2, '0');
+      document.getElementById("minutos").innerText = String(minutos).padStart(2, '0');
+      document.getElementById("segundos").innerText = String(segundos).padStart(2, '0');
+    }
+
+    setInterval(atualizarContador, 1000);
+    atualizarContador();
+  </script>
+
+</body>
+</html>
